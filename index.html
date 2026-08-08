@@ -1,0 +1,130 @@
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🪙 Coin Rush</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game">
+
+        <h1>⚡ COIN RUSH</h1>
+
+        <div class="balance">
+            🪙 <span id="money">0</span> / 100
+        </div>
+
+        <p class="mission">
+            100 coin yig‘ib Jumboq Zone'ni och!
+        </p>
+
+        <!-- COIN -->
+        <div
+            class="coin"
+            id="coin"
+            onclick="collectCoin()">
+
+            🪙
+
+        </div>
+
+        <p id="message">
+            🔒 Jumboq Zone yopiq
+        </p>
+
+
+        <!-- 100 COIN BO'LGANDA OCHILADI -->
+
+        <a
+            href="puzzle.html"
+            id="puzzleLink"
+            class="puzzle-link locked"
+            onclick="checkPuzzle(event)">
+
+            🔒 Jumboq Zone — 100 🪙
+
+        </a>
+
+    </div>
+
+
+<script>
+
+let money = 0;
+
+const moneyText =
+    document.getElementById("money");
+
+const coin =
+    document.getElementById("coin");
+
+const puzzleLink =
+    document.getElementById("puzzleLink");
+
+const message =
+    document.getElementById("message");
+
+
+function collectCoin() {
+
+    if (money >= 100) {
+        return;
+    }
+
+    money++;
+
+    moneyText.innerText = money;
+
+
+    /* Coin animatsiyasi */
+
+    coin.classList.remove("jump");
+
+    void coin.offsetWidth;
+
+    coin.classList.add("jump");
+
+
+    /* 100 ga yetganda */
+
+    if (money >= 100) {
+
+        puzzleLink.classList.remove("locked");
+
+        puzzleLink.classList.add("unlocked");
+
+        puzzleLink.innerText =
+            "🔓 JUMBOQ ZONE — KIRISH";
+
+        message.innerText =
+            "🎉 Zo‘r! Jumboq Zone ochildi!";
+
+    }
+
+}
+
+
+function checkPuzzle(event) {
+
+    if (money < 100) {
+
+        event.preventDefault();
+
+        message.innerText =
+            "🔒 Avval 100 coin yig‘ing!";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```

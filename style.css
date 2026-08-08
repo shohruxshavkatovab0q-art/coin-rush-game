@@ -1,0 +1,260 @@
+```css
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #244b9b,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #050817,
+            #111a38
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+.game {
+    width: 92%;
+
+    max-width: 650px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 50px rgba(0,234,255,0.15);
+
+    backdrop-filter: blur(10px);
+}
+
+
+h1 {
+    margin: 0 0 20px;
+
+    font-size: 44px;
+
+    color: #00eaff;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 30px #00eaff;
+}
+
+
+.balance {
+    font-size: 30px;
+
+    font-weight: bold;
+
+    color: #ffd740;
+}
+
+
+#money {
+    color: white;
+}
+
+
+.mission {
+    color: #aaa;
+
+    font-size: 18px;
+}
+
+
+/* 🪙 COIN */
+
+.coin {
+    width: 210px;
+
+    height: 210px;
+
+    margin: 45px auto;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 100px;
+
+    cursor: pointer;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff59d,
+            #ffc107 50%,
+            #e68a00
+        );
+
+    border: 8px solid #ffd54f;
+
+    box-shadow:
+        0 0 30px #ffb300,
+        0 0 80px rgba(255,179,0,0.4);
+
+    transition: 0.15s;
+}
+
+
+.coin:hover {
+    transform: scale(1.08);
+}
+
+
+.coin:active {
+    transform: scale(0.9);
+}
+
+
+.jump {
+    animation: jump 0.25s;
+}
+
+
+@keyframes jump {
+
+    50% {
+        transform:
+            scale(1.18)
+            rotate(8deg);
+    }
+
+}
+
+
+/* 🔒 JUMBOQ LINK */
+
+.puzzle-link {
+
+    display: inline-block;
+
+    padding: 16px 30px;
+
+    border-radius: 15px;
+
+    text-decoration: none;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+/* 100 coin gacha */
+
+.locked {
+
+    background: #333;
+
+    color: #777;
+
+    cursor: not-allowed;
+
+}
+
+
+/* 100 coin bo'lganda */
+
+.unlocked {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00e676,
+            #00bfa5
+        );
+
+    box-shadow:
+        0 0 20px #00e676,
+        0 0 40px rgba(0,230,118,0.4);
+
+    animation: unlock 0.6s;
+}
+
+
+.unlocked:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+@keyframes unlock {
+
+    from {
+        transform: scale(0.5);
+
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+
+        opacity: 1;
+    }
+
+}
+
+
+#message {
+
+    min-height: 25px;
+
+    color: #00eaff;
+
+    font-weight: bold;
+}
+
+
+@media (max-width: 550px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .coin {
+
+        width: 170px;
+
+        height: 170px;
+
+        font-size: 80px;
+    }
+
+}
+```

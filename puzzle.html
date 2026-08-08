@@ -1,0 +1,351 @@
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>🧠 Jumboq Zone</title>
+
+    <link rel="stylesheet" href="puzzle.css">
+
+</head>
+
+<body>
+
+<div class="puzzle-game">
+
+    <h1>🧠 JUMBOQ ZONE</h1>
+
+    <p class="subtitle">
+        Savollarni yechib ball yig‘! 🏆
+    </p>
+
+
+    <div class="card">
+
+        <div class="stats">
+
+            <span>
+                🏆 Ball:
+                <b id="score">0</b>
+            </span>
+
+            <span>
+                ⏱️
+                <b id="time">15</b>s
+            </span>
+
+        </div>
+
+
+        <p class="question-number">
+            Savol
+            <span id="number">1</span>
+            / 5
+        </p>
+
+
+        <h2 id="question"></h2>
+
+
+        <div id="answers"></div>
+
+
+        <p id="result"></p>
+
+
+        <button
+            id="nextBtn"
+            onclick="nextQuestion()">
+
+            ➡️ Keyingi savol
+
+        </button>
+
+    </div>
+
+
+    <a
+        class="back"
+        href="index.html">
+
+        🪙 Coin o‘yiniga qaytish
+
+    </a>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+    {
+        q: "🌍 O‘zbekiston poytaxti qaysi?",
+        a: [
+            "Samarqand",
+            "Toshkent",
+            "Buxoro",
+            "Xiva"
+        ],
+        correct: 1
+    },
+
+    {
+        q: "🔢 15 + 25 nechaga teng?",
+        a: [
+            "30",
+            "35",
+            "40",
+            "45"
+        ],
+        correct: 2
+    },
+
+    {
+        q: "🪐 Quyoshga eng yaqin sayyora?",
+        a: [
+            "Mars",
+            "Merkuriy",
+            "Saturn",
+            "Yupiter"
+        ],
+        correct: 1
+    },
+
+    {
+        q: "🐾 O‘rmon qiroli?",
+        a: [
+            "Bo‘ri",
+            "Sher",
+            "Ayiq",
+            "Tulki"
+        ],
+        correct: 1
+    },
+
+    {
+        q: "🧩 8 × 2 nechaga teng?",
+        a: [
+            "12",
+            "14",
+            "16",
+            "18"
+        ],
+        correct: 2
+    }
+
+];
+
+
+let current = 0;
+
+let score = 0;
+
+let time = 15;
+
+let timer;
+
+let answered = false;
+
+
+const question =
+    document.getElementById("question");
+
+const answers =
+    document.getElementById("answers");
+
+const result =
+    document.getElementById("result");
+
+const scoreText =
+    document.getElementById("score");
+
+const timeText =
+    document.getElementById("time");
+
+const numberText =
+    document.getElementById("number");
+
+const nextBtn =
+    document.getElementById("nextBtn");
+
+
+function loadQuestion() {
+
+    clearInterval(timer);
+
+    answered = false;
+
+    time = 15;
+
+    timeText.innerText = time;
+
+    numberText.innerText =
+        current + 1;
+
+    result.innerText = "";
+
+    nextBtn.style.display = "none";
+
+
+    const q = questions[current];
+
+    question.innerText = q.q;
+
+    answers.innerHTML = "";
+
+
+    q.a.forEach((answer, index) => {
+
+        const button =
+            document.createElement("button");
+
+        button.innerText = answer;
+
+        button.onclick = function() {
+
+            checkAnswer(
+                index,
+                button
+            );
+
+        };
+
+        answers.appendChild(button);
+
+    });
+
+
+    timer = setInterval(() => {
+
+        time--;
+
+        timeText.innerText = time;
+
+        if (time <= 0) {
+
+            clearInterval(timer);
+
+            answered = true;
+
+            result.innerText =
+                "⏰ Vaqt tugadi!";
+
+            result.className =
+                "wrong";
+
+            nextBtn.style.display =
+                "inline-block";
+        }
+
+    }, 1000);
+
+}
+
+
+function checkAnswer(index, button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    clearInterval(timer);
+
+
+    const correct =
+        questions[current].correct;
+
+
+    const buttons =
+        document.querySelectorAll(
+            "#answers button"
+        );
+
+
+    buttons.forEach(btn => {
+
+        btn.disabled = true;
+
+    });
+
+
+    if (index === correct) {
+
+        score += 10;
+
+        scoreText.innerText =
+            score;
+
+        button.classList.add(
+            "correct"
+        );
+
+        result.innerText =
+            "🎉 To‘g‘ri! +10 ball";
+
+        result.className =
+            "correct-text";
+
+    } else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+        buttons[correct].classList.add(
+            "correct"
+        );
+
+        result.innerText =
+            "❌ Noto‘g‘ri!";
+
+        result.className =
+            "wrong";
+    }
+
+
+    nextBtn.style.display =
+        "inline-block";
+}
+
+
+function nextQuestion() {
+
+    current++;
+
+
+    if (current >= questions.length) {
+
+        alert(
+            "🏆 O‘yin tugadi!\n\n" +
+            "Natijang: " +
+            score +
+            " ball"
+        );
+
+        current = 0;
+
+        score = 0;
+
+        scoreText.innerText =
+            score;
+    }
+
+
+    loadQuestion();
+}
+
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
+```
